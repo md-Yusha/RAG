@@ -67,3 +67,14 @@ def create_vector_store(
 
     return vector_store
 
+
+def load_vector_store(embedding_model) -> Chroma:
+    vector_store = Chroma(
+        collection_name=COLLECTION_NAME,
+        embedding_function=embedding_model,
+        persist_directory=CHROMA_PATH
+    )
+    print("Connected to existing ChromaDB colllection.")
+
+    return vector_store
+

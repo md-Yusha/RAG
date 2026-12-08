@@ -18,24 +18,22 @@ def main():
         embedding_model
     )
 
-    query = "What is environmental sustainability?"
+    query = "Explain machine learning."
 
-    results = vector_store.similarity_search(
+    results = vector_store.similarity_search_with_score(
         query,
         k=3
     )
 
-    print("\n--- RETRIEVED DOCUMENTS ---")
-    print(f"Query: {query}")
+    print("\n--- COSINE SIMILARITY (DERIVED) ---")
 
-    for index,document in enumerate(results):
-        print(f"\nResult {index + 1}")
+    for index, (document, distance) in enumerate(results, start=1):
+        cosine_similarity = 1 - (distance / 2)
 
-        print("Content:\n",document.page_content[:300])
-
-        print("Metadata:\n",document.metadata)
-
-        print("-"*50)
+        print(f"\nResult {index}")
+        print(f"Squared L2 distance: {distance:.4f}")
+        print(f"Cosine similarity: {cosine_similarity:.4f}")
+        print(f"Content: {document.page_content[:250]}")
 
 if __name__ == "__main__":
     main()
